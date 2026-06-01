@@ -1,0 +1,22 @@
+﻿@model ETicaretKatalog.Models.Product
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-danger mx-auto rounded-4" style="max-width: 500px;">
+        <div class="card-header bg-danger text-white text-center py-3">
+            <h4 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle"></i> Ürünü Silmek Üzeresiniz!</h4>
+        </div>
+        <div class="card-body fs-5 text-center p-4">
+            <p><strong>@Model.Name</strong> adlı ürünü silmek istediğinize emin misiniz?</p>
+            <p class="text-muted fs-6 mb-4">Bu işlem geri alınamaz ve veritabanından kalıcı olarak silinir.</p>
+
+            <!-- Silme işlemini tetikleyen Form -->
+            <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-3 mt-3">
+                <!-- Arka planda silinecek ürünün ID'sini gönderiyoruz -->
+                <input type="hidden" asp-for="Id" />
+
+                <a href="/Product/Index" class="btn btn-secondary px-4 fw-bold rounded-pill">Vazgeç</a>
+                <button type="submit" class="btn btn-danger px-4 fw-bold rounded-pill shadow">Evet, Sil</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@model ETicaretKatalog.Models.Brand
+
+@{
+    ViewData["Title"] = "Marka Güncelle";
+}
+
+<div class="container mt-4">
+    <h2>Marka Güncelle</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" /> 
+                
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="control-label fw-bold">Marka Adı</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-warning">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal / Geri Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+﻿@model ETicaretKatalog.Models.Category
+
+<div class="container mt-4">
+    <h2>Yeni Kategori Ekle</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Formun gönderileceği Action'ı belirtiyoruz -->
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Kategori Adı</label>
+                    <!-- Kullanıcının veri gireceği alan. asp-for modeli doğrudan bağlar -->
+                    <input asp-for="Name" class="form-control" placeholder="Örn: Elektronik" />
+                    <!-- Hata mesajının gösterileceği alan -->
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">Kaydet</button>
+                <a href="/Category/Index" class="btn btn-secondary">Listeye Dön</a>
+
+            </form>
+        </div>
+    </div>
+</div>

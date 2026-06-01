@@ -1,0 +1,51 @@
+﻿@model ETicaretKatalog.Models.Product
+
+@{
+    // RAZOR İLE MATEMATİK: %20 indirimli fiyatı anlık hesaplıyoruz
+    decimal indirimliFiyat = Model.Price * 0.80m;
+}
+
+<div class="card h-100 glass-card text-white position-relative">
+
+    <!-- KARTIN KÖŞESİNDEKİ İNDİRİM ROZETİ (BADGE) -->
+    <div style="position: absolute; top: 15px; right: 15px; z-index: 10;">
+        <span class="badge bg-danger fs-6 shadow px-3 py-2 rounded-pill">-%20 İNDİRİM</span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="p-3">
+            <img src="@Model.ImageUrl" class="card-img-top rounded-3 shadow-sm" alt="@Model.Name" style="height: 220px; object-fit: contain; background: white;">
+        </div>
+    }
+    else
+    {
+        <div class="p-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-dark" style="height: 220px; background: rgba(255,255,255,0.8); font-size: 3rem;">
+                📷
+            </div>
+        </div>
+    }
+
+    <div class="card-body text-center d-flex flex-column">
+        <h5 class="card-title fw-bold fs-4 mb-1">@Model.Name</h5>
+        <span class="badge bg-light text-dark mx-auto mb-3 px-3 py-2 rounded-pill">@Model.Brand?.Name</span>
+
+        <!-- FİYAT BÖLÜMÜ (ESKİ VE YENİ FİYAT YAN YANA/ALT ALTA) -->
+        <div class="mt-auto">
+            <!-- Eski Fiyat (Üstü Çizili ve Daha Soluk) -->
+            <span class="text-white-50 text-decoration-line-through fs-5">
+                @Model.Price.ToString("C2")
+            </span>
+            <br />
+            <!-- Yeni İndirimli Fiyat (Parlak Mavi ve Büyük) -->
+            <span class="fw-bolder fs-2" style="color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);">
+                @indirimliFiyat.ToString("C2")
+            </span>
+        </div>
+    </div>
+
+    <div class="card-footer bg-transparent border-0 pb-4 px-4 text-center">
+        <button class="btn btn-glow w-100 fw-bold rounded-pill text-white py-2 fs-5">Sepete Ekle</button>
+    </div>
+</div>

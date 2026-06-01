@@ -1,0 +1,20 @@
+﻿@model ETicaretKatalog.Models.Brand
+
+<div class="container mt-4">
+    <h2>Yeni Marka Ekle</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Marka Adı</label>
+                    <input asp-for="Name" class="form-control" placeholder="Örn: Apple, Samsung, Nike" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Kaydet</button>
+                <a href="/Brand/Index" class="btn btn-secondary">Listeye Dön</a>
+            </form>
+        </div>
+    </div>
+</div>

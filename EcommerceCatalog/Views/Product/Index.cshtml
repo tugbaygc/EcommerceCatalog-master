@@ -1,0 +1,87 @@
+﻿@model IEnumerable<ETicaretKatalog.Models.Product>
+
+<div class="container mt-5">
+    <h2 class="text-white mb-4 fw-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Ürün Yönetimi</h2>
+
+    <a href="/Product/Create" class="btn btn-glow mb-4 rounded-pill px-4 py-2 fw-bold">
+        <i class="bi bi-plus-lg"></i> Yeni Ürün Ekle
+    </a>
+
+    <div class="glass-table-wrapper">
+        <table class="table table-glass table-borderless mb-0 text-center align-middle">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(255,255,255,0.4) !important;">
+                    <th class="fs-5">Görsel</th>
+                    <th class="fs-5">Ürün Adı</th>
+                    <th class="fs-5">Kategori</th>
+                    <th class="fs-5">Marka</th>
+                    <th class="fs-5">Fiyat</th>
+                    <th class="fs-5">Stok</th>
+                    <th class="fs-5">Durum</th>
+                    <th class="fs-5">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <div class="bg-white rounded-3 p-1 d-inline-block shadow-sm">
+                                    <img src="@item.ImageUrl" alt="@item.Name" style="width: 50px; height: 50px; object-fit: contain;">
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="fs-3">📷</span>
+                            }
+                        </td>
+
+                        <td class="fs-5 fw-bold">@item.Name</td>
+
+                        <td><span class="badge bg-info text-dark rounded-pill px-3 py-2 fw-bold">@item.Category?.Name</span></td>
+                        <td><span class="badge bg-light text-dark rounded-pill px-3 py-2 fw-bold">@item.Brand?.Name</span></td>
+
+                        <td class="fw-bold text-info fs-5" style="text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);">
+                            @item.Price.ToString("C2")
+                        </td>
+
+                        <td>
+                            @if (item.StockQuantity > 10)
+                            {
+                                <span class="fw-semibold">@item.StockQuantity Adet</span>
+                            }
+                            else if (item.StockQuantity > 0)
+                            {
+                                <span class="text-warning fw-bold"><i class="bi bi-exclamation-triangle"></i> Son @item.StockQuantity</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold"><i class="bi bi-x-circle"></i> Tükendi</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge bg-success rounded-pill px-3 py-2">Satışta</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger rounded-pill px-3 py-2">Pasif</span>
+                            }
+                        </td>
+
+                        <td>
+                           <div class="d-flex justify-content-center gap-2">
+                             <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm me-2">Güncelle</a>
+                             <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm fw-bold rounded-pill px-3 shadow-sm">Sil</a>
+                           </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
