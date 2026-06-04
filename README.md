@@ -30,6 +30,15 @@ Sistem; ürünlerin, kategorilerin ve markaların birbiriyle ilişkili (1:N) bir
 | Ürün Ekleme Formu | Silme Onay Ekranı |
 | :---: | :---: |
 | ![Ekleme](https://github.com/user-attachments/assets/346b34f5-a3be-4c55-a155-2ac6f2304182) | ![Silme](https://github.com/user-attachments/assets/b5565e92-a4fb-472d-9579-17b948f1a048) |
+
+### 🖥️ Ekran Detayları ve Teknik İşlevler
+
+* **Ana Sayfa (Vitrin):** Müşteriye dönük arayüzdür. Veritabanındaki tüm ürünler yerine, yalnızca satışı aktif olan (`IsActive == true`) ve stoğu bulunan (`StockQuantity > 0`) ürünler LINQ filtrelemesinden geçirilerek dinamik bir şekilde listelenir.
+* **Ürün Yönetim Listesi:** Sistemdeki ürünlerin CRUD operasyonlarının yönetildiği merkezdir. Eager Loading (`Include`) kullanılarak her ürünün bağlı olduğu Kategori ve Marka bilgileri tek SQL sorgusuyla ekrana taşınmıştır.
+* **Ürün Ekleme Formu:** `ViewBag` ve `SelectList` kullanılarak Kategori ve Marka verilerinin açılır liste (Dropdown) olarak sunulduğu form ekranıdır. Hatalı fiyat veya stok girişlerini engellemek için Model bazlı Data Annotations (Server-side validation) kuralları aktiftir.
+* **Silme Onay Ekranı:** Yanlışlıkla veri kaybını (Data Loss) önlemek amacıyla tasarlanmış güvenlik adımıdır. Silinecek ürünün ilişkisel detayları ekrana getirilerek kullanıcıya son bir kontrol imkanı sunulur.
+
+
 ## 🛠️ Kurulum ve Çalıştırma
 
 Projeyi kendi yerel bilgisayarınızda (Localhost) çalıştırmak için aşağıdaki adımları izleyebilirsiniz:
