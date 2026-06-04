@@ -23,15 +23,13 @@ Sistem; ürünlerin, kategorilerin ve markaların birbiriyle ilişkili (1:N) bir
 
 > 
 
-
 | Ana Sayfa (Vitrin) | Ürün Yönetim Listesi |
 | :---: | :---: |
-| ![Vitrin](<img width="1919" height="865" alt="1" src="https://github.com/user-attachments/assets/41414a93-7049-43c9-a8d4-408a887ff3b0" />) | ![Liste]( <img width="1919" height="866" alt="2" src="https://github.com/user-attachments/assets/71575836-eac4-4ff0-8ce0-b30628ca977f" />) |
+| ![Vitrin](https://github.com/user-attachments/assets/41414a93-7049-43c9-a8d4-408a887ff3b0) | ![Liste](https://github.com/user-attachments/assets/71575836-eac4-4ff0-8ce0-b30628ca977f) |
 
 | Ürün Ekleme Formu | Silme Onay Ekranı |
 | :---: | :---: |
-| ![Ekleme]( <img width="1919" height="864" alt="3" src="https://github.com/user-attachments/assets/346b34f5-a3be-4c55-a155-2ac6f2304182" />) | ![Silme]( <img width="1919" height="862" alt="4" src="https://github.com/user-attachments/assets/b5565e92-a4fb-472d-9579-17b948f1a048" />) |
-
+| ![Ekleme](https://github.com/user-attachments/assets/346b34f5-a3be-4c55-a155-2ac6f2304182) | ![Silme](https://github.com/user-attachments/assets/b5565e92-a4fb-472d-9579-17b948f1a048) |
 ## 🛠️ Kurulum ve Çalıştırma
 
 Projeyi kendi yerel bilgisayarınızda (Localhost) çalıştırmak için aşağıdaki adımları izleyebilirsiniz:
